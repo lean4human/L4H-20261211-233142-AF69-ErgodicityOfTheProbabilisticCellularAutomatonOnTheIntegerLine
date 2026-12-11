@@ -24,6 +24,30 @@
           "value": "确定该无限直线概率元胞自动机在整个开参数正方形内是否存在唯一不变概率律，以及从任意初始概率律出发是否收敛到该不变律。原作者把吸引区域列为最低范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The four sides of the parameter square lie outside the target. The fair tie slice and the equality threshold of the attractive region are included at interior parameter values. The empty cylinder is the full space.",
+        "correspondence": {
+          "conclusion": "For each admissible parameter pair a unique invariant probability law exists, and the laws at successive integer times converge weakly to it from every initial probability law.",
+          "correspondence": "The product measurable space agrees with the Borel space of the countable product of discrete binary spaces. Cylinder probabilities express weak convergence because cylinders are clopen and their finite linear combinations are uniformly dense among continuous real functions.",
+          "definitions": "The finite cylinders of the binary product Borel space specify the probability law, using the four local cases and the conditional product rule from Equations One and Two.",
+          "hypotheses": "Both real parameters lie strictly between zero and one. The convergence starts from any Borel probability law on the full configuration space.",
+          "reviewer": "site-review-BY3p_Q_ocyFCYBcAGtsZKgWUGhcg5IvJtEaUCOPLDZ4",
+          "scope": "The target takes the entire open parameter square named by the authors. It includes the attractive region and its interior equality boundary. The approximation error question appears separately in the same item.",
+          "source_statement": "Item three of Section Nine asks for ergodicity of the probabilistic cellular automaton on the integer line in the interior, with the attractive region as the minimum scope."
+        },
+        "dependencies": "The target imports Mathlib and specifies its local rule, cylinders and measure evolution within the definition. The proof obligations include measurability, normalization, invariance, uniqueness and convergence.",
+        "domains": "Sites are integers, configurations take binary values, both parameters are real, time is natural-number valued, and the probability laws are Borel laws on the full configuration space.",
+        "evidence": {
+          "audit_sha256": "d1b4b7fbf908a81995757febbb8eb994d9ff3992bb26a936bd0d0ad5116695c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ac78b9339f0947cace1b87b031d78eaa1b720107a6c4aeacfce73e86a76fa61"
+        },
+        "nonvacuity": "Both parameters can take the value one half. The constant configurations and their point mass laws give examples of admissible starting laws.",
+        "preparer": "site-publication-80d0cd74ffeaad450cfd54ab2c60e09378da6694",
+        "reviewer": "site-review-BY3p_Q_ocyFCYBcAGtsZKgWUGhcg5IvJtEaUCOPLDZ4",
+        "source_sha256": "9efbd9d1130560dd354dcbcc2bbb5bba9238512b51f1cedbc329f4337b4c1c5c",
+        "target_digest": "a5a97918459ca7057d69cdd2bbca1699601d5081143595ebea29983710047682"
+      },
       "source": {
         "authors": [
           "Francisco J. Muñoz",
@@ -35,7 +59,7 @@
         "revision": "80d0cd74ffeaad450cfd54ab2c60e09378da6694",
         "sha256": "9efbd9d1130560dd354dcbcc2bbb5bba9238512b51f1cedbc329f4337b4c1c5c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a5a97918459ca7057d69cdd2bbca1699601d5081143595ebea29983710047682"
     }
   }
