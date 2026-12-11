@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-233142-AF69-ErgodicityOfTheProbabilisticCellularAutomatonOnTheIntegerLine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X=\\{0,1\\}^{\\mathbb{Z}}$ with the product topology and its Borel sigma algebra. Given the current configuration $x\\in X$, all sites update synchronously, and the new bits $y_i$ are conditionally independent given $x$. The probability $q_i(x)$ that $y_i=1$ is\n$$\nq_i(x)=\\begin{cases}\nr & x_{i-1}=x_{i+1}=1,\\\\\n1-r & x_{i-1}=x_{i+1}=0,\\\\\np & x_{i-1}\\ne x_{i+1},\\ x_i=1,\\\\\n1-p & x_{i-1}\\ne x_{i+1},\\ x_i=0 .\n\\end{cases}\n$$\nFor a finite set $F\\subseteq\\mathbb{Z}$ and a pattern $a\\in\\{0,1\\}^{F}$, write $C(F,a)=\\{y\\in X\\mid y_i=a_i\\text{ for all }i\\in F\\}$. The one-step kernel $P_{p,r}$ is determined by these cylinder probabilities.\n$$\nP_{p,r}(x,C(F,a))=\\prod_{i\\in F}\n\\begin{cases}\nq_i(x) & a_i=1,\\\\\n1-q_i(x) & a_i=0 .\n\\end{cases}\n$$\n\nFor every $0<p<1$ and $0<r<1$, does this automaton have a unique invariant probability measure $\\pi_{p,r}$, with the law at time $n$ converging weakly to $\\pi_{p,r}$ as $n\\to\\infty$ from every initial probability law $\\mu$ on $X$? In cylinder form, the required convergence for every finite $F$ and every pattern $a$ is\n$$\n(\\mu P_{p,r}^{\\,n})(C(F,a))\\longrightarrow \\pi_{p,r}(C(F,a)).\n$$\nThe authors single out the attractive region $r\\ge \\max\\{p,1-p\\}$ inside the open square as the minimum scope.",
+          "title": "Is the Muñoz–Nuño probabilistic cellular automaton ergodic on the integer line?",
+          "value": "Determine whether the infinite probabilistic cellular automaton has a unique invariant law throughout the open parameter square and converges to it from every initial law. The authors identify the attractive region as the minimum scope."
+        },
+        "zh": {
+          "statement": "令 $X=\\{0,1\\}^{\\mathbb{Z}}$，赋予它乘积拓扑及相应的博雷尔西格玛代数。给定当前构型 $x\\in X$，所有格点同步更新，更新后的位 $y_i$ 在给定 $x$ 的条件下相互独立。事件 $y_i=1$ 的概率 $q_i(x)$ 为\n$$\nq_i(x)=\\begin{cases}\nr & x_{i-1}=x_{i+1}=1,\\\\\n1-r & x_{i-1}=x_{i+1}=0,\\\\\np & x_{i-1}\\ne x_{i+1},\\ x_i=1,\\\\\n1-p & x_{i-1}\\ne x_{i+1},\\ x_i=0 .\n\\end{cases}\n$$\n对有限集 $F\\subseteq\\mathbb{Z}$ 及位模式 $a\\in\\{0,1\\}^{F}$，记柱集 $C(F,a)=\\{y\\in X\\mid y_i=a_i\\text{ 对所有 }i\\in F\\}$。一步转移核 $P_{p,r}$ 由下列柱集概率确定。\n$$\nP_{p,r}(x,C(F,a))=\\prod_{i\\in F}\n\\begin{cases}\nq_i(x) & a_i=1,\\\\\n1-q_i(x) & a_i=0 .\n\\end{cases}\n$$\n\n对所有满足 $0<p<1$、$0<r<1$ 的参数，这个自动机是否存在唯一的不变概率测度 $\\pi_{p,r}$，且从 $X$ 上任意初始概率律 $\\mu$ 出发，时刻 $n$ 的概率律在 $n\\to\\infty$ 时均弱收敛到 $\\pi_{p,r}$？用柱集表述，即要求对每个有限集 $F$ 及每个位模式 $a$ 都有\n$$\n(\\mu P_{p,r}^{\\,n})(C(F,a))\\longrightarrow \\pi_{p,r}(C(F,a)).\n$$\n原作者特别指出，至少应覆盖开参数正方形内的吸引区域 $r\\ge \\max\\{p,1-p\\}$。",
+          "title": "穆尼奥斯与努尼奥的概率元胞自动机在整数直线上是否遍历？",
+          "value": "确定该无限直线概率元胞自动机在整个开参数正方形内是否存在唯一不变概率律，以及从任意初始概率律出发是否收敛到该不变律。原作者把吸引区域列为最低范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francisco J. Muñoz",
+          "Juan Carlos Nuño"
+        ],
+        "locator": "Page twelve, Section Nine, item three, on ergodicity, with the infinite-volume discussion in Section Eight and the local rule in Section Two, Equations One and Two.",
+        "path": "README.md",
+        "prior_credit": "Francisco J. Muñoz and Juan Carlos Nuño posed the question. Part d of Corollary Six gives an invariant measure on the fair tie-breaking slice. Section Eight reports evidence from finite rings and local structure approximations.",
+        "revision": "80d0cd74ffeaad450cfd54ab2c60e09378da6694",
+        "sha256": "9efbd9d1130560dd354dcbcc2bbb5bba9238512b51f1cedbc329f4337b4c1c5c"
+      },
+      "state": "preparing",
+      "target_digest": "a5a97918459ca7057d69cdd2bbca1699601d5081143595ebea29983710047682"
+    }
+  }
 }
