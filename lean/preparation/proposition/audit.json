@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The four sides of the square are excluded. Interior points on the attractive threshold and on the fair tie slice are included.",
+      "clause": "open-parameters",
+      "conclusion": "For every admissible pair the subsequent kernel and ergodicity requirements must hold.",
+      "definitions": "The first parameter controls retention on a tie, and the second controls adoption of the common bit when neighbors agree.",
+      "dependencies": "The variable declarations and inequalities use the real number type and order from Mathlib.",
+      "hypotheses": "The four strict hypotheses supply one lower bound and one upper bound for each of the two real parameters.",
+      "nonvacuity": "The two parameters can both equal one half, which is an admissible instance of the real bounds.",
+      "quantifiers": "The outer universal quantifiers range over every pair of real parameters in the open square.",
+      "scope_and_credit": "Muñoz and Nuño describe the interior on page one and identify it again in the infinite line question on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty site set gives the full space, and singleton site sets give the two coordinate events.",
+      "clause": "configuration-and-cylinders",
+      "conclusion": "The cylinder contains exactly the configurations agreeing with the specified bits at every site of the given finite set.",
+      "definitions": "The measurable space on the bits is discrete. Its product on the integers agrees with the Borel sigma algebra of the product topology.",
+      "dependencies": "The formulation uses the integer and Boolean types, finite sets, and the product measurable space available through Mathlib.",
+      "hypotheses": "A bit assignment is given by a total function on the integers whose values are tested only at the sites of the finite set.",
+      "nonvacuity": "Every finite assignment extends to a configuration on the integer line and therefore specifies a nonempty cylinder.",
+      "quantifiers": "The cylinders range over all finite sets of integer sites and all bit assignments on those sites.",
+      "scope_and_credit": "The binary site convention comes from Section Two. Sections Eight and Nine supply the integer line used for the cylinder formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two agreement cases and two tie cases partition the binary neighborhoods. At fair ties the center bit drops out of the update probability.",
+      "clause": "local-update",
+      "conclusion": "The four displayed output one probabilities are recovered by taking the proposed bit to be one. Output zero gives their complements.",
+      "definitions": "At agreeing neighbors the common bit gets the agreement probability. At differing neighbors the old center bit gets the tie retention probability.",
+      "dependencies": "The definition uses Boolean equality, integer predecessor and successor, and real-valued probabilities.",
+      "hypotheses": "Each local factor uses the same old configuration. Both possible output values have positive probability under the interior hypotheses.",
+      "nonvacuity": "The two conditional output probabilities sum to one in each neighborhood. All four cases can occur on the integer line.",
+      "quantifiers": "The local formula applies to each old configuration, site index, and proposed new bit.",
+      "scope_and_credit": "Equation One gives all four output one cases, which Muñoz and Nuño trace to Table Two of their earlier model paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty site product is one and corresponds to the full space. A singleton cylinder mass is the corresponding local probability.",
+      "clause": "synchronous-probability-kernel",
+      "conclusion": "The cylinder mass is the product of the prescribed local factors. These cylinder masses determine each conditional law on the product Borel space.",
+      "definitions": "A transition returns a measure of total mass one, and its evaluation on every measurable set is a measurable function of the old configuration.",
+      "dependencies": "Mathlib supplies measures and measurability. The finite product and conversion to extended nonnegative reals encode the prescribed factors.",
+      "hypotheses": "The conditional product uses the same old configuration for all output sites. The parameter bounds place every local factor within the unit interval.",
+      "nonvacuity": "The normalized binary laws provide consistent finite-dimensional conditional distributions on the integer sites.",
+      "quantifiers": "For each parameter pair the target requires a kernel for every old configuration and quantifies over every finite site set and bit assignment.",
+      "scope_and_credit": "Equation Two supplies the synchronous product rule. The cylinder formulation applies it to the infinite volume question of Section Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Uniqueness ranges over all invariant probability laws on the full lattice, including on the interior fair tie slice.",
+      "clause": "invariant-law",
+      "conclusion": "The invariant probability law exists and equals every invariant probability law on the space.",
+      "definitions": "The one step law map binds the old measure to the transition kernel. A law is invariant when the map fixes it.",
+      "dependencies": "The one step law map uses Mathlib measure binding and the measurable probability kernel specified by the preceding clauses.",
+      "hypotheses": "The candidate has mass one, and every competing law is assumed to have mass one and to be fixed by the same map.",
+      "nonvacuity": "Total mass one excludes the zero measure. The paper provides a probability law fixed by the dynamics at fair ties.",
+      "quantifiers": "Each parameter pair has an invariant probability law, and every law that is invariant under its evolution is compared with it.",
+      "scope_and_credit": "The authors ask for infinite volume ergodicity. Corollary Six proves existence of one invariant measure at fair ties and expressly leaves uniqueness open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is the initial law, and the limit is taken along the entire sequence. The empty cylinder has constant probability one.",
+      "clause": "convergence-from-all-initial-laws",
+      "conclusion": "The cylinder probabilities converge to those of the invariant law. This is equivalent to weak convergence on the compact binary product space.",
+      "definitions": "Time evolution iterates the one step law map. Both the iterated and limiting laws are evaluated on the same cylinder.",
+      "dependencies": "The target uses measure iteration and real-valued probability limits. The equivalence with weak convergence uses the clopen cylinder basis and density of its step functions.",
+      "hypotheses": "An initial law need only have mass one on the product Borel space. No spatial symmetry or independence condition is imposed.",
+      "nonvacuity": "Point masses at arbitrary configurations and their mixtures are admissible, and single site cylinders already impose convergence requirements.",
+      "quantifiers": "The limit ranges over all initial probability laws, finite site sets and bit assignments, as natural number time tends to infinity.",
+      "scope_and_credit": "The convergence requirement is part of the ergodicity question in Section Nine. Section Eight reports evidence from finite rings and local structure approximations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the attractive threshold is covered inside the strict parameter bounds. The four sides of the square lie outside the target.",
+      "clause": "original-scope",
+      "conclusion": "The frozen proposition expresses ergodicity throughout the interior. The same paper item separately asks for rigorous local structure approximation error bounds.",
+      "definitions": "Attractiveness means that the probability of a new bit being one is nondecreasing in the old configuration. The authors give its threshold.",
+      "dependencies": "Section Two supplies the attractiveness criterion. The universal quantifier over the interior covers the region without adding a new assumption.",
+      "hypotheses": "Both strict interior conditions are retained for the full question, including for attractive parameter pairs.",
+      "nonvacuity": "There are interior pairs on both sides of the attractiveness threshold, and the threshold itself also intersects the interior.",
+      "quantifiers": "The universal quantifiers cover the full interior named in the question. The minimum attractive region is a subset of that domain.",
+      "scope_and_credit": "Francisco J. Muñoz and Juan Carlos Nuño pose this independent subquestion in Section Nine. Their finite ring recurrence question has a separate proof record.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ac78b9339f0947cace1b87b031d78eaa1b720107a6c4aeacfce73e86a76fa61",
+  "repository": "lean4human/L4H-20261211-233142-AF69-ErgodicityOfTheProbabilisticCellularAutomatonOnTheIntegerLine",
+  "reviewer_operation": "site-review-BY3p_Q_ocyFCYBcAGtsZKgWUGhcg5IvJtEaUCOPLDZ4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Item three of Section Nine explicitly concerns ergodicity on the integer line throughout the interior, with the attractive region as the minimum scope. Equations One and Two supply the four local probabilities and conditional independence. The frozen target covers the entire open square, a normalized measurable transition, a unique invariant probability law, and convergence from each initial probability law. The cylinder formulation expresses weak convergence on the binary product space. The same item separately asks for local structure approximation errors, and item two asks for finite ring recurrence at the keep-on-disagreement edge.",
+  "source_digest": "9efbd9d1130560dd354dcbcc2bbb5bba9238512b51f1cedbc329f4337b4c1c5c",
+  "target_id": "proposition"
+}
