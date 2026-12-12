@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parameters $p$ and $r$ are real and satisfy $0<p<1$ and $0<r<1$. The sites are the integers. An initial law may be any Borel probability measure on $X$.",
+      "id": "open-parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p r : ℝ, 0 < p → p < 1 → 0 < r → r < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite set $F\\subseteq\\mathbb{Z}$ and a pattern $a\\in\\{0,1\\}^{F}$, write $C(F,a)=\\{y\\in X\\mid y_i=a_i\\text{ for all }i\\in F\\}$. The one-step kernel $P_{p,r}$ is determined by these cylinder probabilities.",
+      "id": "configuration-and-cylinders",
+      "lean_fragment": "    letI : MeasurableSpace Bool := ⊤\n    let cylinder (sites : Finset ℤ) (pattern : ℤ → Bool) : Set (ℤ → Bool) :=\n      {x | ∀ i ∈ sites, x i = pattern i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X=\\{0,1\\}^{\\mathbb{Z}}$ with the product topology and its Borel sigma algebra. Given the current configuration $x\\in X$, all sites update synchronously, and the new bits $y_i$ are conditionally independent given $x$. The probability $q_i(x)$ that $y_i=1$ is\n$$\nq_i(x)=\\begin{cases}\nr & x_{i-1}=x_{i+1}=1,\\\\\n1-r & x_{i-1}=x_{i+1}=0,\\\\\np & x_{i-1}\\ne x_{i+1},\\ x_i=1,\\\\\n1-p & x_{i-1}\\ne x_{i+1},\\ x_i=0 .\n\\end{cases}\n$$",
+      "id": "local-update",
+      "lean_fragment": "    let bitProbability (x : ℤ → Bool) (i : ℤ) (bit : Bool) : ℝ :=\n      if x (i - 1) = x (i + 1) then\n        if bit = x (i - 1) then r else 1 - r\n      else\n        if bit = x i then p else 1 - p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite set $F\\subseteq\\mathbb{Z}$ and a pattern $a\\in\\{0,1\\}^{F}$, write $C(F,a)=\\{y\\in X\\mid y_i=a_i\\text{ for all }i\\in F\\}$. The one-step kernel $P_{p,r}$ is determined by these cylinder probabilities.\n$$\nP_{p,r}(x,C(F,a))=\\prod_{i\\in F}\n\\begin{cases}\nq_i(x) & a_i=1,\\\\\n1-q_i(x) & a_i=0 .\n\\end{cases}\n$$",
+      "id": "synchronous-probability-kernel",
+      "lean_fragment": "    let Law := MeasureTheory.Measure (ℤ → Bool)\n    ∃ transition : (ℤ → Bool) → Law,\n      (∀ x, transition x Set.univ = 1) ∧\n      (∀ s : Set (ℤ → Bool), MeasurableSet s →\n        Measurable (fun x => transition x s)) ∧\n      (∀ (x : ℤ → Bool) (sites : Finset ℤ) (pattern : ℤ → Bool),\n        transition x (cylinder sites pattern) =\n          Finset.prod sites (fun i => ENNReal.ofReal (bitProbability x i (pattern i)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $0<p<1$ and $0<r<1$, does this automaton have a unique invariant probability measure $\\pi_{p,r}$, with the law at time $n$ converging weakly to $\\pi_{p,r}$ as $n\\to\\infty$ from every initial probability law $\\mu$ on $X$? In cylinder form, the required convergence for every finite $F$ and every pattern $a$ is",
+      "id": "invariant-law",
+      "lean_fragment": "      (let nextLaw (μ : Law) : Law := MeasureTheory.Measure.bind μ transition\n       let lawAt (μ : Law) (n : ℕ) : Law :=\n         Nat.rec (motive := fun _ => Law) μ (fun _ current => nextLaw current) n\n       ∃ π : Law,\n         π Set.univ = 1 ∧\n         nextLaw π = π ∧\n         (∀ ν : Law, ν Set.univ = 1 → nextLaw ν = ν → ν = π) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $0<p<1$ and $0<r<1$, does this automaton have a unique invariant probability measure $\\pi_{p,r}$, with the law at time $n$ converging weakly to $\\pi_{p,r}$ as $n\\to\\infty$ from every initial probability law $\\mu$ on $X$? In cylinder form, the required convergence for every finite $F$ and every pattern $a$ is\n$$\n(\\mu P_{p,r}^{\\,n})(C(F,a))\\longrightarrow \\pi_{p,r}(C(F,a)).\n$$",
+      "id": "time-iteration",
+      "lean_fragment": "      (let nextLaw (μ : Law) : Law := MeasureTheory.Measure.bind μ transition\n       let lawAt (μ : Law) (n : ℕ) : Law :=\n         Nat.rec (motive := fun _ => Law) μ (fun _ current => nextLaw current) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $0<p<1$ and $0<r<1$, does this automaton have a unique invariant probability measure $\\pi_{p,r}$, with the law at time $n$ converging weakly to $\\pi_{p,r}$ as $n\\to\\infty$ from every initial probability law $\\mu$ on $X$? In cylinder form, the required convergence for every finite $F$ and every pattern $a$ is\n$$\n(\\mu P_{p,r}^{\\,n})(C(F,a))\\longrightarrow \\pi_{p,r}(C(F,a)).\n$$",
+      "id": "convergence-from-all-initial-laws",
+      "lean_fragment": "         ∀ (μ : Law), μ Set.univ = 1 →\n           ∀ (sites : Finset ℤ) (pattern : ℤ → Bool),\n             Filter.Tendsto\n               (fun n : ℕ =>\n                 ((lawAt μ n) (cylinder sites pattern)).toReal)\n               Filter.atTop (nhds (π (cylinder sites pattern)).toReal))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors single out the attractive region $r\\ge \\max\\{p,1-p\\}$ inside the open square as the minimum scope.\n\n## Source or original work\n\nFrancisco J. Muñoz and Juan Carlos Nuño, Exact structure and metastability in a probabilistic cellular automaton between Wolfram rules 23, 77, 178 and 232, 2026. The question is posed in Section Nine, item three, on page twelve of the first arXiv version, with infinite-volume context in Section Eight.",
+      "id": "original-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p r : ℝ, 0 < p → p < 1 → 0 < r → r < 1 →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cbb17270e84ab62161b1de21f550e4c6fc4d8ed7",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the infinite process by measurable cylinder probabilities and makes existence, uniqueness, and weak convergence explicit for every pair of parameters strictly between zero and one. Natural number recursion specifies the law at every time.",
+      "credit": "Francisco J. Muñoz and Juan Carlos Nuño posed the ergodicity question in the third item of Section Nine. Part d of Corollary Six constructs an invariant law when ties are decided by a fair coin. Section Eight supplies finite ring and local structure evidence.",
+      "motivation": "Finite rings have unique stationary laws in the interior. The authors ask whether the same local rule on the integers has a unique invariant probability law and converges to it from every initial probability law, at least in the region they single out.",
+      "statement": "Let $X=\\{0,1\\}^{\\mathbb{Z}}$ with the product topology and its Borel sigma algebra. Given the current configuration $x\\in X$, all sites update synchronously, and the new bits $y_i$ are conditionally independent given $x$. The probability $q_i(x)$ that $y_i=1$ is\n$$\nq_i(x)=\\begin{cases}\nr & x_{i-1}=x_{i+1}=1,\\\\\n1-r & x_{i-1}=x_{i+1}=0,\\\\\np & x_{i-1}\\ne x_{i+1},\\ x_i=1,\\\\\n1-p & x_{i-1}\\ne x_{i+1},\\ x_i=0 .\n\\end{cases}\n$$\nFor a finite set $F\\subseteq\\mathbb{Z}$ and a pattern $a\\in\\{0,1\\}^{F}$, write $C(F,a)=\\{y\\in X\\mid y_i=a_i\\text{ for all }i\\in F\\}$. The one-step kernel $P_{p,r}$ is determined by these cylinder probabilities.\n$$\nP_{p,r}(x,C(F,a))=\\prod_{i\\in F}\n\\begin{cases}\nq_i(x) & a_i=1,\\\\\n1-q_i(x) & a_i=0 .\n\\end{cases}\n$$\n\nFor every $0<p<1$ and $0<r<1$, does this automaton have a unique invariant probability measure $\\pi_{p,r}$, with the law at time $n$ converging weakly to $\\pi_{p,r}$ as $n\\to\\infty$ from every initial probability law $\\mu$ on $X$? In cylinder form, the required convergence for every finite $F$ and every pattern $a$ is\n$$\n(\\mu P_{p,r}^{\\,n})(C(F,a))\\longrightarrow \\pi_{p,r}(C(F,a)).\n$$\nThe authors single out the attractive region $r\\ge \\max\\{p,1-p\\}$ inside the open square as the minimum scope.",
+      "title": "Is the Muñoz–Nuño probabilistic cellular automaton ergodic on the integer line?"
+    },
+    "zh": {
+      "contribution": "目标以可测转移核的柱集概率描述无限直线上的过程，明确要求两个参数分别严格介于零和一时存在唯一不变概率律，且从任意初始律弱收敛。自然数递归给出各时刻的概率律。",
+      "credit": "Francisco J. Muñoz 与 Juan Carlos Nuño 在第九节第三项提出遍历性问题。推论六的第四部分构造了平局时以等概率决定新位的不变律。第八节给出了有限环和局部结构近似的证据。",
+      "motivation": "开参数范围内的有限环具有唯一平稳律。原作者提出，在整数直线上沿用同一局部规则时，是否存在唯一不变概率律，以及任意初始概率律是否都收敛到它，至少应在作者特别指出的区域内回答。",
+      "statement": "令 $X=\\{0,1\\}^{\\mathbb{Z}}$，赋予它乘积拓扑及相应的博雷尔西格玛代数。给定当前构型 $x\\in X$，所有格点同步更新，更新后的位 $y_i$ 在给定 $x$ 的条件下相互独立。事件 $y_i=1$ 的概率 $q_i(x)$ 为\n$$\nq_i(x)=\\begin{cases}\nr & x_{i-1}=x_{i+1}=1,\\\\\n1-r & x_{i-1}=x_{i+1}=0,\\\\\np & x_{i-1}\\ne x_{i+1},\\ x_i=1,\\\\\n1-p & x_{i-1}\\ne x_{i+1},\\ x_i=0 .\n\\end{cases}\n$$\n对有限集 $F\\subseteq\\mathbb{Z}$ 及位模式 $a\\in\\{0,1\\}^{F}$，记柱集 $C(F,a)=\\{y\\in X\\mid y_i=a_i\\text{ 对所有 }i\\in F\\}$。一步转移核 $P_{p,r}$ 由下列柱集概率确定。\n$$\nP_{p,r}(x,C(F,a))=\\prod_{i\\in F}\n\\begin{cases}\nq_i(x) & a_i=1,\\\\\n1-q_i(x) & a_i=0 .\n\\end{cases}\n$$\n\n对所有满足 $0<p<1$、$0<r<1$ 的参数，这个自动机是否存在唯一的不变概率测度 $\\pi_{p,r}$，且从 $X$ 上任意初始概率律 $\\mu$ 出发，时刻 $n$ 的概率律在 $n\\to\\infty$ 时均弱收敛到 $\\pi_{p,r}$？用柱集表述，即要求对每个有限集 $F$ 及每个位模式 $a$ 都有\n$$\n(\\mu P_{p,r}^{\\,n})(C(F,a))\\longrightarrow \\pi_{p,r}(C(F,a)).\n$$\n原作者特别指出，至少应覆盖开参数正方形内的吸引区域 $r\\ge \\max\\{p,1-p\\}$。",
+      "title": "穆尼奥斯与努尼奥的概率元胞自动机在整数直线上是否遍历？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233142-AF69-ErgodicityOfTheProbabilisticCellularAutomatonOnTheIntegerLine",
+  "review_scope": {
+    "boundary_cases": "Zero and one are excluded for each parameter. The named minimum region includes its threshold equality inside the square. Empty site sets give the whole space, and time zero gives the initial law.",
+    "correspondence": {
+      "conclusion": "The normalized measurable transition has exactly one invariant probability law, and its iterates from every initial probability law converge weakly to that law.",
+      "correspondence": "The finite coordinate product specifies every cylinder probability. Measure binding is the push forward by the transition kernel, and natural number recursion gives each successive law. Cylinder convergence is weak convergence on the compact product of discrete binary spaces.",
+      "definitions": "The binary configuration space has integer coordinates and the product Borel sigma algebra. Equations One and Two give the single site rule and the synchronous conditional product. Its infinite line meaning is captured by all finite cylinder probabilities.",
+      "hypotheses": "Both real parameters are strictly between zero and one. An initial law is any Borel probability measure on the configuration space.",
+      "reviewer": "site-review-Glmp-uKPfPcaF9XGiLfEP0LIqh_Io84ZczEQLTd7shg",
+      "scope": "The proposition covers the whole open parameter square, including the equality case of the threshold stated by the authors. It addresses the ergodicity question in item three. Rigorous error bounds for local structure theory are a separate request in that item.",
+      "source_statement": "Section Nine, item three, page twelve, asks about ergodicity of the probabilistic cellular automaton on the integers in the interior of parameter space, and names a minimum region. Section Eight puts the question in the setting of invariant laws and long time behavior."
+    },
+    "dependencies": "The target uses Mathlib measure bind, finite products, natural recursion and topology of limits. Finite cylinders generate the product sigma algebra and their indicator functions determine weak limits on this compact space.",
+    "domains": "Integer sites carry binary states. Finite site sets index cylinders, global binary functions extend their patterns, time is a natural number, and laws are Borel probability measures on the full configuration space.",
+    "nonvacuity": "The open square has interior points in the named minimum region. The all-zero configuration defines a Borel point mass. The target requires a genuine probability kernel and an invariant probability law for each admissible pair.",
+    "preparer": "site-publication-cbb17270e84ab62161b1de21f550e4c6fc4d8ed7",
+    "reviewer": "site-review-Glmp-uKPfPcaF9XGiLfEP0LIqh_Io84ZczEQLTd7shg",
+    "source_sha256": "bedc5e5025da4f345c01db7a733cde8831266313b5bc3170b7458b08dbd61ab0",
+    "target_digest": "34ef1b67caac212472f162b1204dc576650860f5b61ee4bd171d85bf9ad8c643"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francisco J. Muñoz",
+      "Juan Carlos Nuño"
+    ],
+    "locator": "Page twelve, Section Nine, item three, on ergodicity, with the infinite-volume discussion in Section Eight and the local rule in Section Two, Equations One and Two.",
+    "path": "README.md",
+    "prior_credit": "Francisco J. Muñoz and Juan Carlos Nuño posed the question. Part d of Corollary Six gives an invariant measure on the fair tie-breaking slice. Section Eight reports evidence from finite rings and local structure approximations.",
+    "revision": "cbb17270e84ab62161b1de21f550e4c6fc4d8ed7",
+    "sha256": "bedc5e5025da4f345c01db7a733cde8831266313b5bc3170b7458b08dbd61ab0"
+  },
+  "source_digest": "bedc5e5025da4f345c01db7a733cde8831266313b5bc3170b7458b08dbd61ab0",
+  "sources": {
+    "README.md": {
+      "sha256": "bedc5e5025da4f345c01db7a733cde8831266313b5bc3170b7458b08dbd61ab0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p r : ℝ, 0 < p → p < 1 → 0 < r → r < 1 →\n    letI : MeasurableSpace Bool := ⊤\n    let cylinder (sites : Finset ℤ) (pattern : ℤ → Bool) : Set (ℤ → Bool) :=\n      {x | ∀ i ∈ sites, x i = pattern i}\n    let bitProbability (x : ℤ → Bool) (i : ℤ) (bit : Bool) : ℝ :=\n      if x (i - 1) = x (i + 1) then\n        if bit = x (i - 1) then r else 1 - r\n      else\n        if bit = x i then p else 1 - p\n    let Law := MeasureTheory.Measure (ℤ → Bool)\n    ∃ transition : (ℤ → Bool) → Law,\n      (∀ x, transition x Set.univ = 1) ∧\n      (∀ s : Set (ℤ → Bool), MeasurableSet s →\n        Measurable (fun x => transition x s)) ∧\n      (∀ (x : ℤ → Bool) (sites : Finset ℤ) (pattern : ℤ → Bool),\n        transition x (cylinder sites pattern) =\n          Finset.prod sites (fun i => ENNReal.ofReal (bitProbability x i (pattern i)))) ∧\n      (let nextLaw (μ : Law) : Law := MeasureTheory.Measure.bind μ transition\n       let lawAt (μ : Law) (n : ℕ) : Law :=\n         Nat.rec (motive := fun _ => Law) μ (fun _ current => nextLaw current) n\n       ∃ π : Law,\n         π Set.univ = 1 ∧\n         nextLaw π = π ∧\n         (∀ ν : Law, ν Set.univ = 1 → nextLaw ν = ν → ν = π) ∧\n         ∀ (μ : Law), μ Set.univ = 1 →\n           ∀ (sites : Finset ℤ) (pattern : ℤ → Bool),\n             Filter.Tendsto\n               (fun n : ℕ =>\n                 ((lawAt μ n) (cylinder sites pattern)).toReal)\n               Filter.atTop (nhds (π (cylinder sites pattern)).toReal))\n",
+    "state": "preparing",
+    "target_digest": "34ef1b67caac212472f162b1204dc576650860f5b61ee4bd171d85bf9ad8c643"
+  },
+  "target_id": "proposition"
+}

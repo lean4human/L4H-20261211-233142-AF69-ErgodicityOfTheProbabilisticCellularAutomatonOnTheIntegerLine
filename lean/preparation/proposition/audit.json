@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero and one values of either parameter lie on the deterministic edges identified in Section Two.",
+      "clause": "open-parameters",
+      "conclusion": "Each admissible pair must satisfy the same existence, uniqueness and convergence requirements.",
+      "definitions": "The parameters are the probability of following agreeing neighbors and the probability of keeping the old bit in a tie.",
+      "dependencies": "The parameter types and inequalities in the declaration use real numbers and the usual real order.",
+      "hypotheses": "The four strict inequalities assert membership in the product of two open unit intervals.",
+      "nonvacuity": "Taking both parameters equal to one half gives an admissible pair and genuine positive local probabilities.",
+      "quantifiers": "Every real pair is quantified before the transition and its invariant law are chosen.",
+      "scope_and_credit": "The open square is the interior in the original Muñoz and Nuño question on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty cylinders of specifications impose zero coordinate tests and give the whole configuration space.",
+      "clause": "configuration-and-cylinders",
+      "conclusion": "A configuration lies in the cylinder precisely when its coordinate values match that pattern at all specified sites.",
+      "definitions": "Integer-indexed Boolean functions with discrete coordinate sigma algebras carry the product Borel sigma algebra.",
+      "dependencies": "The coordinate projections are measurable for the product sigma algebra, so finite intersections of their binary fibers are measurable.",
+      "hypotheses": "The pattern need only be prescribed on the finite site set. Any such assignment extends to the integer line.",
+      "nonvacuity": "Any finite pattern extends by assigning zero outside its finite site set, so each such cylinder contains a configuration.",
+      "quantifiers": "Each finite site set and each assignment of binary values on that set defines a cylinder.",
+      "scope_and_credit": "The integer domain is explicit in Section Nine. Cylinders give the finite coordinate description of the authors’ infinite process.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two tests partition the neighbor cases. Within each case the output zero probability is the complement of the output one probability.",
+      "clause": "local-update",
+      "conclusion": "For output one, agreeing ones give the agreement parameter and agreeing zeros give its complement. In a tie, a central one gives the tie parameter and a central zero gives its complement.",
+      "definitions": "Agreement of the two neighbors uses the probability of copying their bit. Disagreement uses the probability of retaining the current central bit.",
+      "dependencies": "The rule depends only on the two integer neighbors and the current site, so every single site factor is a measurable finite coordinate function.",
+      "hypotheses": "The four strict parameter inequalities ensure that both output probabilities lie strictly between zero and one.",
+      "nonvacuity": "Both outputs have positive probability in all old neighborhoods for every admissible pair.",
+      "quantifiers": "The local rule takes any old configuration, integer site, and proposed binary output.",
+      "scope_and_credit": "Equation One of Muñoz and Nuño gives this four-case rule. The paper credits its Table Two source to their earlier model paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is one. Overlapping site sets agree on common restrictions, with consistency given by summing the complementary output factors.",
+      "clause": "synchronous-probability-kernel",
+      "conclusion": "When the requested bit is one the factor is the one-site success probability. When the requested bit is zero the factor is its complement.",
+      "definitions": "A transition row is a measure of total mass one. For every measurable event, the row probability is a measurable function of the old configuration.",
+      "dependencies": "Consistent finite coordinate product laws determine probability measures on the product sigma algebra. Measurability of row evaluation extends from the generating cylinders.",
+      "hypotheses": "Conditional independence in a synchronous update gives the product of single site probabilities computed from that same old configuration.",
+      "nonvacuity": "The row mass condition excludes zero measures. Each finite pattern has a strictly positive product at interior parameters.",
+      "quantifiers": "For every old configuration there is a transition row, and cylinder evaluation is prescribed for every finite site set and every pattern.",
+      "scope_and_credit": "The finite synchronous product in Equation Two is expressed on all finite coordinate restrictions to implement the integer-line process in item three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes interior parameters where a fair coin resolves a tie. Any other candidate law with total mass one is subject to the same fixed point test.",
+      "clause": "invariant-law",
+      "conclusion": "The existential statement and the comparison with every fixed probability law give existence and uniqueness.",
+      "definitions": "The next law is the measure bind of the current law with the transition, and stationarity is equality with its one-step update.",
+      "dependencies": "All cylinder evaluations determine the specified kernel uniquely. Its measurable probability rows define the same bind on initial laws.",
+      "hypotheses": "Both the invariant candidate and any competing stationary measure are required to have total mass one.",
+      "nonvacuity": "The mass one equation ensures that the stationary witness is a probability measure with actual mass.",
+      "quantifiers": "For each parameter pair and the specified kernel there exists one stationary law. Every stationary probability law for this kernel equals it.",
+      "scope_and_credit": "Corollary Six part d constructs one invariant law only on the fair tie-breaking slice. Section Eight and item three concern ergodicity on the line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is the initial law, and time one is its single bind with the transition.",
+      "clause": "time-iteration",
+      "conclusion": "Induction on time identifies the recursive law with the law formed by applying the one-step kernel the prescribed number of times.",
+      "definitions": "At zero the recursion returns the initial law. At a successor it applies measure bind to the preceding law and the fixed transition.",
+      "dependencies": "The replacement uses the natural number recursor with a constant measure-valued result type and the already defined one-step update.",
+      "hypotheses": "The initial law in the convergence clause is a probability measure and the transition has measurable probability rows.",
+      "nonvacuity": "The recursion preserves total mass one because each transition row is a probability law.",
+      "quantifiers": "The law at time is defined for each initial law and every natural number of synchronous updates.",
+      "scope_and_credit": "The recursive formula implements the same time evolution in the frozen statement of Muñoz and Nuño’s ergodicity question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Point masses and mixtures are included. The empty site set has mass one at all times and in the limit.",
+      "clause": "convergence-from-all-initial-laws",
+      "conclusion": "As time tends to infinity the cylinder masses of the evolved initial law tend to the corresponding masses of the invariant law.",
+      "definitions": "The scalar limit is the real cylinder mass for the law at each natural time and for the invariant law.",
+      "dependencies": "Cylinders are clopen in the compact product. Their indicators span the finite-coordinate continuous functions, which approximate every continuous function uniformly.",
+      "hypotheses": "The mass one conditions give cylinder measures in the unit interval, where conversion to real numbers is faithful.",
+      "nonvacuity": "There are both one-point initial laws and arbitrary random initial laws, with no restriction on translation invariance.",
+      "quantifiers": "Every Borel probability law, every finite site set, and every binary pattern is quantified, with the same invariant law as limit.",
+      "scope_and_credit": "The cylinder limit spells out long-time convergence in the original ergodicity question, and Section Eight identifies the absence of a proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict comparison stated in the paper includes equality inside the square. Endpoints of either probability parameter remain excluded.",
+      "clause": "original-scope",
+      "conclusion": "An affirmative answer to the frozen proposition would establish ergodicity throughout the open square and hence on the named minimum region.",
+      "definitions": "The threshold compares the agreeing-neighbor probability with the larger of the tie-retention probability and its complement.",
+      "dependencies": "The scope comparison uses inclusion of parameter sets. The transition and the conclusion are the same at all admissible pairs.",
+      "hypotheses": "The threshold is given in the README as the authors’ minimum scope. The proposition uses only the four strict inequalities on the parameters.",
+      "nonvacuity": "For example, taking both parameters equal to three quarters gives an interior pair on the stated threshold.",
+      "quantifiers": "The leading quantifiers include all interior pairs and therefore include every pair satisfying the threshold named by the authors.",
+      "scope_and_credit": "Item three explicitly asks both the ergodicity question and a separate local structure error question. Only the ergodicity part is anchored here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2926d745aa68f3bfe5e8ad5754de9fd46c7cd3c4a040691519e117e8b632cd89",
+  "repository": "lean4human/L4H-20261211-233142-AF69-ErgodicityOfTheProbabilisticCellularAutomatonOnTheIntegerLine",
+  "reviewer_operation": "site-review-Glmp-uKPfPcaF9XGiLfEP0LIqh_Io84ZczEQLTd7shg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages two and three supply the binary conditional update, synchronous product and named minimum parameter region. Pages eleven and twelve pose ergodicity on the integer line, and distinguish it from finite-ring convergence. The frozen proposition spells out a measurable probability kernel, its unique invariant probability law, and convergence from every initial probability law throughout the open square. The finite cylinder formulation represents weak convergence on the compact binary product. The proposed target retains the first question of item three. The rigorous local structure error bounds in its second question have a separate source coordinate. Corollary Six part d supplies partial prior evidence in the fair tie-breaking slice.",
+  "source_digest": "bedc5e5025da4f345c01db7a733cde8831266313b5bc3170b7458b08dbd61ab0",
+  "target_id": "proposition"
+}
