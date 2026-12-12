@@ -24,6 +24,30 @@
           "value": "确定该无限直线概率元胞自动机在整个开参数正方形内是否存在唯一不变概率律，以及从任意初始概率律出发是否收敛到该不变律。原作者把吸引区域列为最低范围。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and one are excluded for each parameter. The named minimum region includes its threshold equality inside the square. Empty site sets give the whole space, and time zero gives the initial law.",
+        "correspondence": {
+          "conclusion": "The normalized measurable transition has exactly one invariant probability law, and its iterates from every initial probability law converge weakly to that law.",
+          "correspondence": "The finite coordinate product specifies every cylinder probability. Measure binding is the push forward by the transition kernel, and natural number recursion gives each successive law. Cylinder convergence is weak convergence on the compact product of discrete binary spaces.",
+          "definitions": "The binary configuration space has integer coordinates and the product Borel sigma algebra. Equations One and Two give the single site rule and the synchronous conditional product. Its infinite line meaning is captured by all finite cylinder probabilities.",
+          "hypotheses": "Both real parameters are strictly between zero and one. An initial law is any Borel probability measure on the configuration space.",
+          "reviewer": "site-review-Glmp-uKPfPcaF9XGiLfEP0LIqh_Io84ZczEQLTd7shg",
+          "scope": "The proposition covers the whole open parameter square, including the equality case of the threshold stated by the authors. It addresses the ergodicity question in item three. Rigorous error bounds for local structure theory are a separate request in that item.",
+          "source_statement": "Section Nine, item three, page twelve, asks about ergodicity of the probabilistic cellular automaton on the integers in the interior of parameter space, and names a minimum region. Section Eight puts the question in the setting of invariant laws and long time behavior."
+        },
+        "dependencies": "The target uses Mathlib measure bind, finite products, natural recursion and topology of limits. Finite cylinders generate the product sigma algebra and their indicator functions determine weak limits on this compact space.",
+        "domains": "Integer sites carry binary states. Finite site sets index cylinders, global binary functions extend their patterns, time is a natural number, and laws are Borel probability measures on the full configuration space.",
+        "evidence": {
+          "audit_sha256": "9a70ee354055fac380444b62259c262b6fc0fd083633790f696e675ddb46cc27",
+          "owner_pull_request": 2,
+          "proposal_sha256": "2926d745aa68f3bfe5e8ad5754de9fd46c7cd3c4a040691519e117e8b632cd89"
+        },
+        "nonvacuity": "The open square has interior points in the named minimum region. The all-zero configuration defines a Borel point mass. The target requires a genuine probability kernel and an invariant probability law for each admissible pair.",
+        "preparer": "site-publication-cbb17270e84ab62161b1de21f550e4c6fc4d8ed7",
+        "reviewer": "site-review-Glmp-uKPfPcaF9XGiLfEP0LIqh_Io84ZczEQLTd7shg",
+        "source_sha256": "bedc5e5025da4f345c01db7a733cde8831266313b5bc3170b7458b08dbd61ab0",
+        "target_digest": "34ef1b67caac212472f162b1204dc576650860f5b61ee4bd171d85bf9ad8c643"
+      },
       "source": {
         "authors": [
           "Francisco J. Muñoz",
@@ -35,7 +59,7 @@
         "revision": "cbb17270e84ab62161b1de21f550e4c6fc4d8ed7",
         "sha256": "bedc5e5025da4f345c01db7a733cde8831266313b5bc3170b7458b08dbd61ab0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "34ef1b67caac212472f162b1204dc576650860f5b61ee4bd171d85bf9ad8c643"
     }
   }
