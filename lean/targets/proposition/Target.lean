@@ -19,6 +19,8 @@ def wishpool_target_prop : Prop :=
         transition x (cylinder sites pattern) =
           Finset.prod sites (fun i => ENNReal.ofReal (bitProbability x i (pattern i)))) ∧
       (let nextLaw (μ : Law) : Law := MeasureTheory.Measure.bind μ transition
+       let lawAt (μ : Law) (n : ℕ) : Law :=
+         Nat.rec (motive := fun _ => Law) μ (fun _ current => nextLaw current) n
        ∃ π : Law,
          π Set.univ = 1 ∧
          nextLaw π = π ∧
@@ -27,5 +29,5 @@ def wishpool_target_prop : Prop :=
            ∀ (sites : Finset ℤ) (pattern : ℤ → Bool),
              Filter.Tendsto
                (fun n : ℕ =>
-                 ((Function.iterate nextLaw n μ) (cylinder sites pattern)).toReal)
+                 ((lawAt μ n) (cylinder sites pattern)).toReal)
                Filter.atTop (nhds (π (cylinder sites pattern)).toReal))
