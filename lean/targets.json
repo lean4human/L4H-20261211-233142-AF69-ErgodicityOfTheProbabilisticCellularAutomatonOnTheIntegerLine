@@ -32,11 +32,11 @@
         "locator": "Page twelve, Section Nine, item three, on ergodicity, with the infinite-volume discussion in Section Eight and the local rule in Section Two, Equations One and Two.",
         "path": "README.md",
         "prior_credit": "Francisco J. Muñoz and Juan Carlos Nuño posed the question. Part d of Corollary Six gives an invariant measure on the fair tie-breaking slice. Section Eight reports evidence from finite rings and local structure approximations.",
-        "revision": "80d0cd74ffeaad450cfd54ab2c60e09378da6694",
-        "sha256": "9efbd9d1130560dd354dcbcc2bbb5bba9238512b51f1cedbc329f4337b4c1c5c"
+        "revision": "cbb17270e84ab62161b1de21f550e4c6fc4d8ed7",
+        "sha256": "bedc5e5025da4f345c01db7a733cde8831266313b5bc3170b7458b08dbd61ab0"
       },
       "state": "preparing",
-      "target_digest": "a5a97918459ca7057d69cdd2bbca1699601d5081143595ebea29983710047682"
+      "target_digest": "34ef1b67caac212472f162b1204dc576650860f5b61ee4bd171d85bf9ad8c643"
     }
   }
 }
